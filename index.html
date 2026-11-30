@@ -1,10 +1,3242 @@
 <!DOCTYPE html>
-<html>
+
+<html lang="en">
+
 <head>
-  <title>RandomTalk</title>
+
+<meta charset="UTF-8">
+
+<meta
+  name="viewport"
+  content="width=device-width,initial-scale=1.0"
+>
+
+<meta
+  name="theme-color"
+  content="#060817"
+>
+
+<title>RandomTalk Video</title>
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+
+  margin: 0;
+
+  min-height: 100vh;
+
+  background:
+
+    radial-gradient(
+      circle at 80% 10%,
+      rgba(124,58,237,.25),
+      transparent 32%
+    ),
+
+    radial-gradient(
+      circle at 10% 90%,
+      rgba(217,70,239,.15),
+      transparent 30%
+    ),
+
+    #050816;
+
+  color: white;
+
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.container {
+
+  width:
+    min(
+      1050px,
+      calc(100% - 30px)
+    );
+
+  margin: auto;
+
+}
+
+.navbar {
+
+  height: 72px;
+
+  display: flex;
+
+  align-items: center;
+
+  border-bottom:
+    1px solid
+    rgba(148,163,184,.14);
+
+}
+
+.nav-inner {
+
+  width:
+    min(
+      1050px,
+      calc(100% - 30px)
+    );
+
+  margin: auto;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+}
+
+.logo {
+
+  font-size: 24px;
+
+  font-weight: 900;
+
+}
+
+.logo span {
+
+  color: #a855f7;
+
+}
+
+.nav-right {
+
+  color: #94a3b8;
+
+  font-size: 14px;
+
+}
+
+.hero {
+
+  padding:
+    55px 0 25px;
+
+}
+
+.hero h1 {
+
+  margin: 0;
+
+  font-size:
+    clamp(
+      45px,
+      8vw,
+      76px
+    );
+
+  line-height: .95;
+
+  letter-spacing: -4px;
+
+}
+
+.gradient {
+
+  background:
+    linear-gradient(
+      90deg,
+      #d946ef,
+      #7c3aed,
+      #6366f1
+    );
+
+  -webkit-background-clip: text;
+
+  color: transparent;
+
+}
+
+.hero p {
+
+  color: #aab5ca;
+
+  font-size: 18px;
+
+  line-height: 1.6;
+
+  max-width: 620px;
+
+}
+
+.card {
+
+  margin-bottom: 20px;
+
+  padding: 18px;
+
+  border:
+    1px solid #26304a;
+
+  border-radius: 22px;
+
+  background:
+    rgba(8,15,32,.94);
+
+}
+
+.preferences {
+
+  display: grid;
+
+  grid-template-columns:
+    1fr 1fr 1fr;
+
+  gap: 12px;
+
+}
+
+.field label {
+
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #94a3b8;
+
+  font-size: 13px;
+
+}
+
+select {
+
+  width: 100%;
+
+  padding: 12px;
+
+  border:
+    1px solid #303b59;
+
+  border-radius: 11px;
+
+  color: white;
+
+  background: #111a2d;
+
+  outline: none;
+
+}
+
+.buttons {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-top: 15px;
+
+}
+
+.btn {
+
+  padding:
+    13px 18px;
+
+  border: 0;
+
+  border-radius: 12px;
+
+  color: white;
+
+  font-weight: 800;
+
+  background:
+    linear-gradient(
+      90deg,
+      #d946ef,
+      #7c3aed
+    );
+
+}
+
+.btn.secondary {
+
+  background: #111a2d;
+
+  border:
+    1px solid #303b59;
+
+}
+
+.btn.danger {
+
+  background: #29111a;
+
+  color: #fb7185;
+
+  border:
+    1px solid #5b2533;
+
+}
+
+.btn:disabled {
+
+  opacity: .45;
+
+  cursor: not-allowed;
+
+}
+
+.status {
+
+  margin-top: 15px;
+
+  color: #fbbf24;
+
+  font-weight: 700;
+
+}
+
+.status.connected {
+
+  color: #4ade80;
+
+}
+
+.video-container {
+
+  position: relative;
+
+  width: 100%;
+
+  aspect-ratio: 16 / 9;
+
+  min-height: 430px;
+
+  overflow: hidden;
+
+  border-radius: 20px;
+
+  background: #020617;
+
+  border:
+    1px solid #303b59;
+
+}
+
+#remoteVideo {
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  background: #020617;
+
+}
+
+.local-video {
+
+  position: absolute;
+
+  right: 15px;
+
+  bottom: 15px;
+
+  width: 190px;
+
+  height: 140px;
+
+  object-fit: cover;
+
+  border-radius: 14px;
+
+  background: #020617;
+
+  border:
+    2px solid #8b5cf6;
+
+  z-index: 4;
+
+}
+
+.video-placeholder {
+
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  color: #94a3b8;
+
+  text-align: center;
+
+  z-index: 1;
+
+}
+
+.video-placeholder-icon {
+
+  font-size: 60px;
+
+  margin-bottom: 12px;
+
+}
+
+.video-placeholder.hidden {
+
+  display: none;
+
+}
+
+.top-label {
+
+  position: absolute;
+
+  top: 15px;
+
+  left: 15px;
+
+  z-index: 6;
+
+  padding:
+    7px 11px;
+
+  border-radius: 9px;
+
+  background:
+    rgba(0,0,0,.55);
+
+  font-size: 13px;
+
+}
+
+.video-actions {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(3,1fr);
+
+  gap: 10px;
+
+  margin-top: 12px;
+
+}
+
+.video-button {
+
+  padding: 12px;
+
+  border:
+    1px solid #303b59;
+
+  border-radius: 11px;
+
+  color: white;
+
+  background: #111a2d;
+
+}
+
+.video-button.off {
+
+  color: #fb7185;
+
+  border-color: #6b2737;
+
+}
+
+
+/* =====================================================
+   MESSAGE OVERLAY
+===================================================== */
+
+.message-overlay {
+
+  position: absolute;
+
+  left: 15px;
+
+  right: 15px;
+
+  bottom: 15px;
+
+  z-index: 8;
+
+  pointer-events: none;
+
+}
+
+.message-list {
+
+  max-height: 160px;
+
+  overflow-y: auto;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 6px;
+
+  margin-bottom: 8px;
+
+}
+
+.overlay-message {
+
+  width: fit-content;
+
+  max-width: 80%;
+
+  padding:
+    7px 11px;
+
+  border-radius: 12px;
+
+  background:
+    rgba(0,0,0,.68);
+
+  backdrop-filter:
+    blur(5px);
+
+  font-size: 14px;
+
+  line-height: 1.3;
+
+}
+
+.overlay-message.mine {
+
+  align-self: flex-end;
+
+  background:
+    rgba(99,55,180,.88);
+
+}
+
+.message-compose {
+
+  display: flex;
+
+  gap: 7px;
+
+  pointer-events: auto;
+
+}
+
+.message-compose input {
+
+  flex: 1;
+
+  min-width: 0;
+
+  padding:
+    11px 14px;
+
+  border:
+    1px solid
+    rgba(255,255,255,.25);
+
+  border-radius: 22px;
+
+  outline: none;
+
+  color: white;
+
+  background:
+    rgba(0,0,0,.72);
+
+  backdrop-filter:
+    blur(8px);
+
+}
+
+.message-compose button {
+
+  width: 46px;
+
+  height: 46px;
+
+  border: 0;
+
+  border-radius: 50%;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      #d946ef,
+      #7c3aed
+    );
+
+}
+
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+.modal {
+
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 100;
+
+  display: none;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 20px;
+
+  background:
+    rgba(0,0,0,.78);
+
+}
+
+.modal.show {
+
+  display: flex;
+
+}
+
+.modal-box {
+
+  width:
+    min(
+      420px,
+      100%
+    );
+
+  padding: 22px;
+
+  border:
+    1px solid #303b59;
+
+  border-radius: 18px;
+
+  background: #0b1222;
+
+}
+
+.modal-box h2 {
+
+  margin-top: 0;
+
+}
+
+.modal-box textarea {
+
+  width: 100%;
+
+  padding: 12px;
+
+  margin-top: 10px;
+
+  resize: vertical;
+
+  border:
+    1px solid #303b59;
+
+  border-radius: 10px;
+
+  color: white;
+
+  background: #111a2d;
+
+  outline: none;
+
+}
+
+.modal-buttons {
+
+  display: flex;
+
+  gap: 10px;
+
+  margin-top: 12px;
+
+}
+
+.modal-buttons button {
+
+  flex: 1;
+
+  padding: 12px;
+
+  border: 0;
+
+  border-radius: 10px;
+
+  color: white;
+
+}
+
+.cancel {
+
+  background: #182238;
+
+}
+
+.submit {
+
+  background: #dc2626;
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:700px) {
+
+  .preferences {
+
+    grid-template-columns: 1fr;
+
+  }
+
+  .hero {
+
+    padding-top: 35px;
+
+  }
+
+  .hero h1 {
+
+    letter-spacing: -2px;
+
+  }
+
+  .video-container {
+
+    min-height: 430px;
+
+    aspect-ratio: 9 / 16;
+
+  }
+
+  .local-video {
+
+    width: 110px;
+
+    height: 145px;
+
+    right: 10px;
+
+    top: 10px;
+
+    bottom: auto;
+
+  }
+
+  .video-actions {
+
+    grid-template-columns:
+      1fr 1fr;
+
+  }
+
+  .video-actions
+  button:last-child {
+
+    grid-column:
+      1 / -1;
+
+  }
+
+  .message-overlay {
+
+    bottom: 10px;
+
+    left: 10px;
+
+    right: 10px;
+
+  }
+
+  .message-list {
+
+    max-height: 130px;
+
+  }
+
+}
+
+</style>
+
 </head>
+
+
 <body>
-  <h1>RandomTalk</h1>
-  <p>Deployment is working!</p>
+
+
+<header class="navbar">
+
+<div class="nav-inner">
+
+<div class="logo">
+
+💬 Random<span>Talk</span>
+
+</div>
+
+<div class="nav-right">
+
+Video Chat
+
+</div>
+
+</div>
+
+</header>
+
+
+<main class="container">
+
+
+<section class="hero">
+
+<h1>
+
+Talk to<br>
+
+someone
+
+<span class="gradient">
+new.
+</span>
+
+</h1>
+
+<p>
+
+Meet a random person through live video chat.
+If your microphone is off, you can still type
+messages directly on the video screen.
+
+</p>
+
+</section>
+
+
+<!-- =====================================================
+     PREFERENCES
+===================================================== -->
+
+<section class="card">
+
+<div class="preferences">
+
+
+<div class="field">
+
+<label>
+My gender
+</label>
+
+<select id="myGender">
+
+<option value="male">
+Male
+</option>
+
+<option value="female">
+Female
+</option>
+
+<option value="other">
+Other
+</option>
+
+</select>
+
+</div>
+
+
+<div class="field">
+
+<label>
+Chat with
+</label>
+
+<select id="preferredGender">
+
+<option value="any">
+Anyone
+</option>
+
+<option value="male">
+Male
+</option>
+
+<option value="female">
+Female
+</option>
+
+<option value="other">
+Other
+</option>
+
+</select>
+
+</div>
+
+
+<div class="field">
+
+<label>
+Country
+</label>
+
+<select id="country">
+
+<option value="any">
+Any country
+</option>
+
+<option value="india">
+India 🇮🇳
+</option>
+
+<option value="usa">
+United States 🇺🇸
+</option>
+
+<option value="uk">
+United Kingdom 🇬🇧
+</option>
+
+<option value="canada">
+Canada 🇨🇦
+</option>
+
+<option value="australia">
+Australia 🇦🇺
+</option>
+
+<option value="germany">
+Germany 🇩🇪
+</option>
+
+<option value="france">
+France 🇫🇷
+</option>
+
+<option value="any">
+Other / Any
+</option>
+
+</select>
+
+</div>
+
+
+</div>
+
+
+<div class="buttons">
+
+<button
+id="startBtn"
+class="btn"
+>
+🚀 Start Video Chat
+</button>
+
+
+<button
+id="nextBtn"
+class="btn secondary"
+disabled
+>
+⏭ Next
+</button>
+
+
+<button
+id="endBtn"
+class="btn danger"
+disabled
+>
+⏹ End
+</button>
+
+
+<button
+id="reportBtn"
+class="btn secondary"
+disabled
+>
+⚠ Report
+</button>
+
+</div>
+
+
+<div
+id="status"
+class="status"
+>
+● Ready — press Start Video Chat
+</div>
+
+
+</section>
+
+
+<!-- =====================================================
+     VIDEO
+===================================================== -->
+
+<section
+id="videoCard"
+class="card"
+style="display:none"
+>
+
+
+<div class="video-container">
+
+
+<div
+id="topLabel"
+class="top-label"
+>
+🎥 RandomTalk
+</div>
+
+
+<video
+id="remoteVideo"
+autoplay
+playsinline
+></video>
+
+
+<video
+id="localVideo"
+class="local-video"
+autoplay
+muted
+playsinline
+></video>
+
+
+<div
+id="videoPlaceholder"
+class="video-placeholder"
+>
+
+<div
+class="video-placeholder-icon"
+>
+🎥
+</div>
+
+<div
+id="placeholderText"
+>
+Waiting for another person...
+</div>
+
+</div>
+
+
+<!-- =====================================================
+     IN VIDEO MESSAGES
+===================================================== -->
+
+<div class="message-overlay">
+
+
+<div
+id="messageList"
+class="message-list"
+>
+</div>
+
+
+<div class="message-compose">
+
+<input
+id="messageInput"
+maxlength="500"
+placeholder="Type a message..."
+>
+
+
+<button
+id="sendMessage"
+>
+➤
+</button>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+<div class="video-actions">
+
+
+<button
+id="cameraBtn"
+class="video-button"
+>
+📷 Camera On
+</button>
+
+
+<button
+id="micBtn"
+class="video-button"
+>
+🎤 Microphone On
+</button>
+
+
+<button
+id="reconnectBtn"
+class="video-button"
+>
+🔄 Reconnect Video
+</button>
+
+
+</div>
+
+
+</section>
+
+
+<section class="card">
+
+<div style="
+color:#94a3b8;
+line-height:1.7;
+font-size:13px;
+">
+
+<b style="color:white">
+Safety
+</b>
+
+<br>
+
+• Be respectful.
+
+<br>
+
+• Do not share passwords or financial information.
+
+<br>
+
+• Do not share your exact home address.
+
+<br>
+
+• Use Report if someone behaves inappropriately.
+
+</div>
+
+</section>
+
+
+</main>
+
+
+<!-- =====================================================
+     REPORT MODAL
+===================================================== -->
+
+<div
+id="reportModal"
+class="modal"
+>
+
+<div class="modal-box">
+
+<h2>
+⚠ Report User
+</h2>
+
+<p style="color:#94a3b8">
+Tell us what happened.
+</p>
+
+
+<select id="reportReason">
+
+<option value="Harassment">
+Harassment
+</option>
+
+<option value="Sexual content">
+Sexual content
+</option>
+
+<option value="Hate or abuse">
+Hate or abuse
+</option>
+
+<option value="Spam">
+Spam
+</option>
+
+<option value="Scam">
+Scam
+</option>
+
+<option value="Inappropriate behavior">
+Inappropriate behavior
+</option>
+
+<option value="Other">
+Other
+</option>
+
+</select>
+
+
+<textarea
+id="reportDetails"
+rows="4"
+maxlength="500"
+placeholder="Optional details..."
+></textarea>
+
+
+<div class="modal-buttons">
+
+<button
+id="cancelReport"
+class="cancel"
+>
+Cancel
+</button>
+
+
+<button
+id="submitReport"
+class="submit"
+>
+Submit
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+"use strict";
+
+
+/* =========================================================
+   STATE
+========================================================= */
+
+let socket = null;
+
+let currentMode = "video";
+
+let connected = false;
+
+let isInitiator = false;
+
+let localStream = null;
+
+let peerConnection = null;
+
+let pendingIce = [];
+
+let cameraEnabled = true;
+
+let microphoneEnabled = true;
+
+let manualClose = false;
+
+
+/* =========================================================
+   WEBRTC
+========================================================= */
+
+const rtcConfig = {
+
+  iceServers: [
+
+    {
+      urls:
+        "stun:stun.l.google.com:19302"
+    },
+
+    {
+      urls:
+        "stun:stun1.l.google.com:19302"
+    },
+
+    {
+      urls:
+        "stun:stun2.l.google.com:19302"
+    }
+
+  ],
+
+  iceCandidatePoolSize: 10
+
+};
+
+
+/* =========================================================
+   ELEMENTS
+========================================================= */
+
+const startBtn =
+  document.getElementById(
+    "startBtn"
+  );
+
+const nextBtn =
+  document.getElementById(
+    "nextBtn"
+  );
+
+const endBtn =
+  document.getElementById(
+    "endBtn"
+  );
+
+const reportBtn =
+  document.getElementById(
+    "reportBtn"
+  );
+
+const videoCard =
+  document.getElementById(
+    "videoCard"
+  );
+
+const remoteVideo =
+  document.getElementById(
+    "remoteVideo"
+  );
+
+const localVideo =
+  document.getElementById(
+    "localVideo"
+  );
+
+const videoPlaceholder =
+  document.getElementById(
+    "videoPlaceholder"
+  );
+
+const placeholderText =
+  document.getElementById(
+    "placeholderText"
+  );
+
+const statusEl =
+  document.getElementById(
+    "status"
+  );
+
+const messageInput =
+  document.getElementById(
+    "messageInput"
+  );
+
+const messageList =
+  document.getElementById(
+    "messageList"
+  );
+
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+function setStatus(
+  text,
+  good = false
+) {
+
+  statusEl.textContent =
+    "● " + text;
+
+  if (good) {
+
+    statusEl.classList.add(
+      "connected"
+    );
+
+  } else {
+
+    statusEl.classList.remove(
+      "connected"
+    );
+  }
+}
+
+
+/* =========================================================
+   SOCKET
+========================================================= */
+
+function connectSocket() {
+
+  if (
+    socket &&
+    (
+      socket.readyState ===
+      WebSocket.OPEN ||
+
+      socket.readyState ===
+      WebSocket.CONNECTING
+    )
+  ) {
+
+    return;
+  }
+
+
+  const protocol =
+    location.protocol ===
+    "https:"
+      ? "wss:"
+      : "ws:";
+
+
+  socket =
+    new WebSocket(
+
+      protocol +
+      "//" +
+      location.host +
+      "/ws"
+
+    );
+
+
+  socket.onopen =
+    () => {
+
+      setStatus(
+        "Connected. Looking for a stranger..."
+      );
+
+      joinRoom();
+
+    };
+
+
+  socket.onmessage =
+    async event => {
+
+      let data;
+
+
+      try {
+
+        data =
+          JSON.parse(
+            event.data
+          );
+
+      } catch {
+
+        return;
+      }
+
+
+      await handleMessage(
+        data
+      );
+    };
+
+
+  socket.onerror =
+    () => {
+
+      setStatus(
+        "Connection error."
+      );
+    };
+
+
+  socket.onclose =
+    () => {
+
+      connected = false;
+
+      closePeerConnection();
+
+      if (!manualClose) {
+
+        setStatus(
+          "Disconnected. Press Start to reconnect."
+        );
+
+      }
+
+      updateButtons();
+
+    };
+}
+
+
+/* =========================================================
+   JOIN
+========================================================= */
+
+function joinRoom() {
+
+  if (
+    !socket ||
+    socket.readyState !==
+    WebSocket.OPEN
+  ) {
+
+    return;
+  }
+
+
+  const gender =
+    document.getElementById(
+      "myGender"
+    ).value;
+
+
+  const preferredGender =
+    document.getElementById(
+      "preferredGender"
+    ).value;
+
+
+  const country =
+    document.getElementById(
+      "country"
+    ).value;
+
+
+  socket.send(
+
+    JSON.stringify({
+
+      type:
+        "join",
+
+      mode:
+        "video",
+
+      gender,
+
+      preferredGender,
+
+      country
+
+    })
+
+  );
+}
+
+
+/* =========================================================
+   SERVER MESSAGE
+========================================================= */
+
+async function handleMessage(
+  data
+) {
+
+
+  /* =========================
+     WAITING
+  ========================= */
+
+  if (
+    data.type ===
+    "waiting"
+  ) {
+
+    connected = false;
+
+    setStatus(
+      "Looking for another person..."
+    );
+
+    placeholderText.textContent =
+      "Waiting for another person...";
+
+    updateButtons();
+
+    return;
+  }
+
+
+  /* =========================
+     MATCHED
+  ========================= */
+
+  if (
+    data.type ===
+    "matched"
+  ) {
+
+    connected = true;
+
+    isInitiator =
+      data.role ===
+      "caller";
+
+
+    clearMessages();
+
+
+    videoCard.style.display =
+      "block";
+
+
+    placeholderText.textContent =
+      "Connecting video...";
+
+
+    videoPlaceholder.classList
+      .remove("hidden");
+
+
+    setStatus(
+      "Stranger found — starting video...",
+      true
+    );
+
+
+    updateButtons();
+
+
+    try {
+
+      await startVideo();
+
+
+    } catch (error) {
+
+      console.error(
+        "Video start error:",
+        error
+      );
+
+
+      setStatus(
+        "Camera or microphone permission failed."
+      );
+
+      placeholderText.textContent =
+        "Camera/microphone permission is required.";
+    }
+
+
+    return;
+  }
+
+
+  /* =========================
+     CHAT MESSAGE
+  ========================= */
+
+  if (
+    data.type ===
+    "chat"
+  ) {
+
+    addMessage(
+      data.text,
+      false
+    );
+
+    return;
+  }
+
+
+  /* =========================
+     SIGNAL
+  ========================= */
+
+  if (
+    data.type ===
+    "signal"
+  ) {
+
+    try {
+
+      await handleSignal(
+        data.signal
+      );
+
+    } catch (error) {
+
+      console.error(
+        "Signal error:",
+        error
+      );
+    }
+
+    return;
+  }
+
+
+  /* =========================
+     PARTNER LEFT
+  ========================= */
+
+  if (
+    data.type ===
+    "partner_left"
+  ) {
+
+    connected = false;
+
+    closePeerConnection();
+
+    clearMessages();
+
+    placeholderText.textContent =
+      "Your partner left. Press Next.";
+
+
+    videoPlaceholder.classList
+      .remove("hidden");
+
+
+    setStatus(
+      "Stranger left."
+    );
+
+
+    updateButtons();
+
+    return;
+  }
+
+
+  /* =========================
+     REPORT
+  ========================= */
+
+  if (
+    data.type ===
+    "report_success"
+  ) {
+
+    closeReport();
+
+    alert(
+      "Report submitted successfully."
+    );
+
+    return;
+  }
+
+
+  /* =========================
+     ERROR
+  ========================= */
+
+  if (
+    data.type ===
+    "error"
+  ) {
+
+    setStatus(
+      data.message ||
+      "Something went wrong."
+    );
+  }
+}
+
+
+/* =========================================================
+   START
+========================================================= */
+
+function startChat() {
+
+  manualClose = false;
+
+
+  if (
+    !socket ||
+    socket.readyState !==
+    WebSocket.OPEN
+  ) {
+
+    connectSocket();
+
+    return;
+  }
+
+
+  joinRoom();
+}
+
+
+/* =========================================================
+   NEXT
+========================================================= */
+
+function nextChat() {
+
+  if (
+    !socket ||
+    socket.readyState !==
+    WebSocket.OPEN
+  ) {
+
+    return;
+  }
+
+
+  connected = false;
+
+
+  closePeerConnection();
+
+  clearMessages();
+
+
+  placeholderText.textContent =
+    "Looking for another person...";
+
+
+  videoPlaceholder.classList
+    .remove("hidden");
+
+
+  setStatus(
+    "Looking for another person..."
+  );
+
+
+  socket.send(
+
+    JSON.stringify({
+
+      type:
+        "next"
+
+    })
+
+  );
+
+
+  updateButtons();
+}
+
+
+/* =========================================================
+   END
+========================================================= */
+
+function endChat() {
+
+  if (
+    socket &&
+    socket.readyState ===
+    WebSocket.OPEN
+  ) {
+
+    socket.send(
+
+      JSON.stringify({
+
+        type:
+          "end"
+
+      })
+
+    );
+  }
+
+
+  connected = false;
+
+
+  closePeerConnection();
+
+  clearMessages();
+
+
+  videoPlaceholder.classList
+    .remove("hidden");
+
+
+  placeholderText.textContent =
+    "Chat ended.";
+
+
+  setStatus(
+    "Chat ended."
+  );
+
+
+  updateButtons();
+}
+
+
+/* =========================================================
+   BUTTON STATE
+========================================================= */
+
+function updateButtons() {
+
+  startBtn.disabled =
+    connected;
+
+
+  nextBtn.disabled =
+    !connected;
+
+
+  endBtn.disabled =
+    !connected;
+
+
+  reportBtn.disabled =
+    !connected;
+}
+
+
+/* =========================================================
+   CAMERA + MICROPHONE
+========================================================= */
+
+async function getLocalMedia() {
+
+  if (localStream) {
+
+    return localStream;
+  }
+
+
+  if (
+    !navigator.mediaDevices ||
+    !navigator.mediaDevices.getUserMedia
+  ) {
+
+    throw new Error(
+      "Camera API unavailable."
+    );
+  }
+
+
+  localStream =
+    await navigator.mediaDevices
+      .getUserMedia({
+
+        video: {
+
+          facingMode:
+            "user",
+
+          width: {
+            ideal: 1280
+          },
+
+          height: {
+            ideal: 720
+          },
+
+          frameRate: {
+            ideal: 30
+          }
+
+        },
+
+        audio: {
+
+          echoCancellation:
+            true,
+
+          noiseSuppression:
+            true,
+
+          autoGainControl:
+            true
+
+        }
+
+      });
+
+
+  localVideo.srcObject =
+    localStream;
+
+
+  localVideo.muted =
+    true;
+
+
+  await localVideo
+    .play()
+    .catch(
+      () => {}
+    );
+
+
+  cameraEnabled =
+    true;
+
+  microphoneEnabled =
+    true;
+
+
+  updateMediaButtons();
+
+
+  return localStream;
+}
+
+
+/* =========================================================
+   PEER CONNECTION
+========================================================= */
+
+async function createPeerConnection() {
+
+  if (peerConnection) {
+
+    return peerConnection;
+  }
+
+
+  peerConnection =
+    new RTCPeerConnection(
+      rtcConfig
+    );
+
+
+  /*
+    Add local tracks.
+  */
+
+  if (localStream) {
+
+    for (
+      const track
+      of localStream.getTracks()
+    ) {
+
+      peerConnection.addTrack(
+        track,
+        localStream
+      );
+    }
+  }
+
+
+  /*
+    Remote video.
+  */
+
+  peerConnection.ontrack =
+    event => {
+
+      const stream =
+        event.streams &&
+        event.streams[0];
+
+
+      if (!stream) {
+        return;
+      }
+
+
+      remoteVideo.srcObject =
+        stream;
+
+
+      remoteVideo
+        .play()
+        .catch(
+          () => {}
+        );
+
+
+      videoPlaceholder.classList
+        .add("hidden");
+
+
+      setStatus(
+        "Video connected.",
+        true
+      );
+    };
+
+
+  /*
+    ICE candidates.
+  */
+
+  peerConnection.onicecandidate =
+    event => {
+
+      if (
+        !event.candidate
+      ) {
+
+        return;
+      }
+
+
+      sendSignal({
+
+        type:
+          "ice",
+
+        candidate:
+          event.candidate
+
+      });
+    };
+
+
+  /*
+    Connection state.
+  */
+
+  peerConnection
+    .onconnectionstatechange =
+    () => {
+
+      if (!peerConnection) {
+        return;
+      }
+
+
+      const state =
+        peerConnection
+          .connectionState;
+
+
+      if (
+        state ===
+        "connected"
+      ) {
+
+        setStatus(
+          "Video connected.",
+          true
+        );
+
+        videoPlaceholder
+          .classList
+          .add("hidden");
+      }
+
+
+      if (
+        state ===
+        "connecting"
+      ) {
+
+        setStatus(
+          "Connecting video..."
+        );
+      }
+
+
+      if (
+        state ===
+        "disconnected"
+      ) {
+
+        setStatus(
+          "Video connection unstable. Reconnecting..."
+        );
+
+        setTimeout(
+          restartVideo,
+          1000
+        );
+      }
+
+
+      if (
+        state ===
+        "failed"
+      ) {
+
+        setStatus(
+          "Video connection failed. Reconnecting..."
+        );
+
+        setTimeout(
+          restartVideo,
+          300
+        );
+      }
+    };
+
+
+  /*
+    ICE state.
+  */
+
+  peerConnection
+    .oniceconnectionstatechange =
+    () => {
+
+      if (
+        !peerConnection
+      ) {
+
+        return;
+      }
+
+
+      const state =
+        peerConnection
+          .iceConnectionState;
+
+
+      if (
+        state ===
+        "failed"
+      ) {
+
+        restartVideo();
+      }
+    };
+
+
+  return peerConnection;
+}
+
+
+/* =========================================================
+   START VIDEO
+========================================================= */
+
+async function startVideo() {
+
+  await getLocalMedia();
+
+
+  await createPeerConnection();
+
+
+  if (isInitiator) {
+
+    const offer =
+      await peerConnection
+        .createOffer();
+
+
+    await peerConnection
+      .setLocalDescription(
+        offer
+      );
+
+
+    sendSignal({
+
+      type:
+        "offer",
+
+      sdp:
+        peerConnection
+          .localDescription
+
+    });
+  }
+}
+
+
+/* =========================================================
+   SIGNAL
+========================================================= */
+
+function sendSignal(
+  signal
+) {
+
+  if (
+    !socket ||
+    socket.readyState !==
+    WebSocket.OPEN ||
+    !connected
+  ) {
+
+    return;
+  }
+
+
+  socket.send(
+
+    JSON.stringify({
+
+      type:
+        "signal",
+
+      signal
+
+    })
+
+  );
+}
+
+
+async function handleSignal(
+  signal
+) {
+
+  if (!signal) {
+    return;
+  }
+
+
+  /*
+    Make sure local media
+    exists before answering.
+  */
+
+  if (
+    !peerConnection
+  ) {
+
+    await getLocalMedia();
+
+    await createPeerConnection();
+  }
+
+
+  /* =========================
+     OFFER
+  ========================= */
+
+  if (
+    signal.type ===
+    "offer"
+  ) {
+
+    await peerConnection
+      .setRemoteDescription(
+
+        new RTCSessionDescription(
+          signal.sdp
+        )
+
+      );
+
+
+    await flushIce();
+
+
+    const answer =
+      await peerConnection
+        .createAnswer();
+
+
+    await peerConnection
+      .setLocalDescription(
+        answer
+      );
+
+
+    sendSignal({
+
+      type:
+        "answer",
+
+      sdp:
+        peerConnection
+          .localDescription
+
+    });
+
+
+    return;
+  }
+
+
+  /* =========================
+     ANSWER
+  ========================= */
+
+  if (
+    signal.type ===
+    "answer"
+  ) {
+
+    await peerConnection
+      .setRemoteDescription(
+
+        new RTCSessionDescription(
+          signal.sdp
+        )
+
+      );
+
+
+    await flushIce();
+
+
+    return;
+  }
+
+
+  /* =========================
+     ICE
+  ========================= */
+
+  if (
+    signal.type ===
+    "ice"
+  ) {
+
+    const candidate =
+      signal.candidate;
+
+
+    if (!candidate) {
+      return;
+    }
+
+
+    if (
+      peerConnection
+        .remoteDescription
+    ) {
+
+      try {
+
+        await peerConnection
+          .addIceCandidate(
+            new RTCIceCandidate(
+              candidate
+            )
+          );
+
+      } catch (error) {
+
+        console.error(
+          "ICE error:",
+          error
+        );
+      }
+
+
+    } else {
+
+      pendingIce.push(
+        candidate
+      );
+    }
+  }
+}
+
+
+/* =========================================================
+   FLUSH ICE
+========================================================= */
+
+async function flushIce() {
+
+  if (
+    !peerConnection
+  ) {
+
+    return;
+  }
+
+
+  const list =
+    pendingIce;
+
+
+  pendingIce = [];
+
+
+  for (
+    const candidate
+    of list
+  ) {
+
+    try {
+
+      await peerConnection
+        .addIceCandidate(
+
+          new RTCIceCandidate(
+            candidate
+          )
+
+        );
+
+    } catch {}
+  }
+}
+
+
+/* =========================================================
+   RESTART VIDEO
+========================================================= */
+
+async function restartVideo() {
+
+  if (!connected) {
+    return;
+  }
+
+
+  try {
+
+    if (!localStream) {
+
+      await getLocalMedia();
+    }
+
+
+    if (!peerConnection) {
+
+      await createPeerConnection();
+    }
+
+
+    /*
+      Only caller creates
+      the ICE restart offer.
+    */
+
+    if (isInitiator) {
+
+      const offer =
+        await peerConnection
+          .createOffer({
+
+            iceRestart:
+              true
+
+          });
+
+
+      await peerConnection
+        .setLocalDescription(
+          offer
+        );
+
+
+      sendSignal({
+
+        type:
+          "offer",
+
+        sdp:
+          peerConnection
+            .localDescription
+
+      });
+    }
+
+  } catch (error) {
+
+    console.error(
+      "Restart video error:",
+      error
+    );
+  }
+}
+
+
+/* =========================================================
+   CLOSE PEER
+========================================================= */
+
+function closePeerConnection() {
+
+  pendingIce = [];
+
+
+  if (
+    peerConnection
+  ) {
+
+    try {
+
+      peerConnection
+        .ontrack = null;
+
+      peerConnection
+        .onicecandidate = null;
+
+      peerConnection
+        .close();
+
+    } catch {}
+
+    peerConnection =
+      null;
+  }
+
+
+  remoteVideo.srcObject =
+    null;
+
+
+  if (
+    localStream
+  ) {
+
+    try {
+
+      for (
+        const track
+        of localStream.getTracks()
+      ) {
+
+        track.stop();
+      }
+
+    } catch {}
+
+
+    localStream =
+      null;
+  }
+
+
+  localVideo.srcObject =
+    null;
+
+
+  cameraEnabled =
+    true;
+
+  microphoneEnabled =
+    true;
+
+
+  updateMediaButtons();
+}
+
+
+/* =========================================================
+   CAMERA
+========================================================= */
+
+function toggleCamera() {
+
+  if (!localStream) {
+    return;
+  }
+
+
+  const tracks =
+    localStream
+      .getVideoTracks();
+
+
+  if (!tracks.length) {
+    return;
+  }
+
+
+  cameraEnabled =
+    !cameraEnabled;
+
+
+  for (
+    const track
+    of tracks
+  ) {
+
+    track.enabled =
+      cameraEnabled;
+  }
+
+
+  updateMediaButtons();
+}
+
+
+/* =========================================================
+   MICROPHONE
+========================================================= */
+
+function toggleMicrophone() {
+
+  if (!localStream) {
+    return;
+  }
+
+
+  const tracks =
+    localStream
+      .getAudioTracks();
+
+
+  if (!tracks.length) {
+    return;
+  }
+
+
+  microphoneEnabled =
+    !microphoneEnabled;
+
+
+  for (
+    const track
+    of tracks
+  ) {
+
+    track.enabled =
+      microphoneEnabled;
+  }
+
+
+  updateMediaButtons();
+}
+
+
+/* =========================================================
+   MEDIA BUTTONS
+========================================================= */
+
+function updateMediaButtons() {
+
+  const cameraBtn =
+    document.getElementById(
+      "cameraBtn"
+    );
+
+
+  const micBtn =
+    document.getElementById(
+      "micBtn"
+    );
+
+
+  if (
+    cameraEnabled
+  ) {
+
+    cameraBtn.textContent =
+      "📷 Camera On";
+
+    cameraBtn.classList
+      .remove("off");
+
+  } else {
+
+    cameraBtn.textContent =
+      "📷 Camera Off";
+
+    cameraBtn.classList
+      .add("off");
+  }
+
+
+  if (
+    microphoneEnabled
+  ) {
+
+    micBtn.textContent =
+      "🎤 Microphone On";
+
+    micBtn.classList
+      .remove("off");
+
+  } else {
+
+    micBtn.textContent =
+      "🔇 Microphone Off";
+
+    micBtn.classList
+      .add("off");
+  }
+}
+
+
+/* =========================================================
+   MESSAGE
+========================================================= */
+
+function clearMessages() {
+
+  messageList.innerHTML =
+    "";
+}
+
+
+function addMessage(
+  text,
+  mine
+) {
+
+  const div =
+    document.createElement(
+      "div"
+    );
+
+
+  div.className =
+    "overlay-message" +
+    (
+      mine
+        ? " mine"
+        : ""
+    );
+
+
+  div.textContent =
+    text;
+
+
+  messageList.appendChild(
+    div
+  );
+
+
+  messageList.scrollTop =
+    messageList.scrollHeight;
+}
+
+
+function sendChatMessage() {
+
+  const text =
+    messageInput.value
+      .trim();
+
+
+  if (
+    !text ||
+    !connected ||
+    !socket ||
+    socket.readyState !==
+      WebSocket.OPEN
+  ) {
+
+    return;
+  }
+
+
+  socket.send(
+
+    JSON.stringify({
+
+      type:
+        "chat",
+
+      text
+
+    })
+
+  );
+
+
+  addMessage(
+    text,
+    true
+  );
+
+
+  messageInput.value =
+    "";
+}
+
+
+/* =========================================================
+   REPORT
+========================================================= */
+
+function openReport() {
+
+  if (!connected) {
+
+    alert(
+      "You are not connected."
+    );
+
+    return;
+  }
+
+
+  document
+    .getElementById(
+      "reportModal"
+    )
+    .classList
+    .add("show");
+}
+
+
+function closeReport() {
+
+  document
+    .getElementById(
+      "reportModal"
+    )
+    .classList
+    .remove("show");
+}
+
+
+function submitReport() {
+
+  if (
+    !connected ||
+    !socket ||
+    socket.readyState !==
+      WebSocket.OPEN
+  ) {
+
+    return;
+  }
+
+
+  const reason =
+    document.getElementById(
+      "reportReason"
+    ).value;
+
+
+  const details =
+    document.getElementById(
+      "reportDetails"
+    ).value;
+
+
+  socket.send(
+
+    JSON.stringify({
+
+      type:
+        "report",
+
+      reason,
+
+      details
+
+    })
+
+  );
+
+
+  closeReport();
+}
+
+
+/* =========================================================
+   EVENTS
+========================================================= */
+
+startBtn.onclick =
+  startChat;
+
+
+nextBtn.onclick =
+  nextChat;
+
+
+endBtn.onclick =
+  endChat;
+
+
+reportBtn.onclick =
+  openReport;
+
+
+document
+  .getElementById(
+    "cameraBtn"
+  )
+  .onclick =
+  toggleCamera;
+
+
+document
+  .getElementById(
+    "micBtn"
+  )
+  .onclick =
+  toggleMicrophone;
+
+
+document
+  .getElementById(
+    "reconnectBtn"
+  )
+  .onclick =
+  restartVideo;
+
+
+document
+  .getElementById(
+    "sendMessage"
+  )
+  .onclick =
+  sendChatMessage;
+
+
+messageInput.onkeydown =
+  event => {
+
+    if (
+      event.key ===
+      "Enter"
+    ) {
+
+      event.preventDefault();
+
+      sendChatMessage();
+    }
+  };
+
+
+document
+  .getElementById(
+    "cancelReport"
+  )
+  .onclick =
+  closeReport;
+
+
+document
+  .getElementById(
+    "submitReport"
+  )
+  .onclick =
+  submitReport;
+
+
+/* =========================================================
+   LOAD SAVED PREFERENCES
+========================================================= */
+
+window.addEventListener(
+  "load",
+  () => {
+
+    const savedGender =
+      localStorage.getItem(
+        "randomtalk_my_gender"
+      );
+
+
+    const savedPreferred =
+      localStorage.getItem(
+        "randomtalk_preferred_gender"
+      );
+
+
+    const savedCountry =
+      localStorage.getItem(
+        "randomtalk_country"
+      );
+
+
+    if (savedGender) {
+
+      document.getElementById(
+        "myGender"
+      ).value =
+        savedGender;
+    }
+
+
+    if (savedPreferred) {
+
+      document.getElementById(
+        "preferredGender"
+      ).value =
+        savedPreferred;
+    }
+
+
+    if (savedCountry) {
+
+      document.getElementById(
+        "country"
+      ).value =
+        savedCountry;
+    }
+
+
+    updateButtons();
+
+    updateMediaButtons();
+  }
+);
+
+
+/* =========================================================
+   SAVE PREFERENCES
+========================================================= */
+
+document
+  .getElementById(
+    "myGender"
+  )
+  .onchange =
+  savePreferences;
+
+
+document
+  .getElementById(
+    "preferredGender"
+  )
+  .onchange =
+  savePreferences;
+
+
+document
+  .getElementById(
+    "country"
+  )
+  .onchange =
+  savePreferences;
+
+
+function savePreferences() {
+
+  localStorage.setItem(
+
+    "randomtalk_my_gender",
+
+    document
+      .getElementById(
+        "myGender"
+      )
+      .value
+
+  );
+
+
+  localStorage.setItem(
+
+    "randomtalk_preferred_gender",
+
+    document
+      .getElementById(
+        "preferredGender"
+      )
+      .value
+
+  );
+
+
+  localStorage.setItem(
+
+    "randomtalk_country",
+
+    document
+      .getElementById(
+        "country"
+      )
+      .value
+
+  );
+}
+
+
+/* =========================================================
+   PAGE CLOSE
+========================================================= */
+
+window.addEventListener(
+  "beforeunload",
+  () => {
+
+    manualClose =
+      true;
+
+
+    try {
+
+      if (
+        socket &&
+        socket.readyState ===
+          WebSocket.OPEN
+      ) {
+
+        socket.send(
+          JSON.stringify({
+            type: "end"
+          })
+        );
+
+        socket.close();
+      }
+
+    } catch {}
+
+
+    try {
+
+      closePeerConnection();
+
+    } catch {}
+  }
+);
+
+
+/* =========================================================
+   INITIAL
+========================================================= */
+
+updateButtons();
+
+updateMediaButtons();
+
+</script>
+
 </body>
+
 </html>
